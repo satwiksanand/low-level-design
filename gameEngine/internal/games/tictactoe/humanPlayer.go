@@ -1,5 +1,7 @@
 package tictactoe
 
+import "fmt"
+
 type HumanPlayer struct {
 	name string
 }
@@ -13,7 +15,18 @@ func (h *HumanPlayer) GetName() string {
 }
 
 func (h *HumanPlayer) PlayMove(state TicTacToe) (TicTacToeMove, error) {
-	return TicTacToeMove{0, 0}, nil
+	//read the move from the human player.
+	fmt.Print(state)
+
+	var row int
+	var col int
+
+	_, err := fmt.Scan(&row, &col)
+	if err != nil {
+		fmt.Println("Invalid Input")
+		return TicTacToeMove{0, 0, "-"}, fmt.Errorf("")
+	}
+	return TicTacToeMove{row, col, "-"}, nil
 }
 
 func NewHumanPlayer() *HumanPlayer {
