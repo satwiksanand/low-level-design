@@ -5,7 +5,7 @@ import "testing"
 func TestIsComplete(t *testing.T) {
 	tests := []struct {
 		name  string
-		cells [3][3]string
+		cells [3][3]Mark
 		want  bool
 	}{
 		{
@@ -14,46 +14,46 @@ func TestIsComplete(t *testing.T) {
 		},
 		{
 			name: "winning row is complete",
-			cells: [3][3]string{
-				{"X", "X", "X"},
-				{"O", "O", ""},
-				{"", "", ""},
+			cells: [3][3]Mark{
+				{MarkX, MarkX, MarkX},
+				{MarkO, MarkO, EmptyCell},
+				{EmptyCell, EmptyCell, EmptyCell},
 			},
 			want: true,
 		},
 		{
 			name: "winning column is complete",
-			cells: [3][3]string{
-				{"O", "X", ""},
-				{"O", "X", ""},
-				{"", "X", "O"},
+			cells: [3][3]Mark{
+				{MarkO, MarkX, EmptyCell},
+				{MarkO, MarkX, EmptyCell},
+				{EmptyCell, MarkX, MarkO},
 			},
 			want: true,
 		},
 		{
 			name: "winning diagonal is complete",
-			cells: [3][3]string{
-				{"X", "O", ""},
-				{"O", "X", ""},
-				{"", "", "X"},
+			cells: [3][3]Mark{
+				{MarkX, MarkO, EmptyCell},
+				{MarkO, MarkX, EmptyCell},
+				{EmptyCell, EmptyCell, MarkX},
 			},
 			want: true,
 		},
 		{
 			name: "full board without winner is complete",
-			cells: [3][3]string{
-				{"X", "O", "X"},
-				{"X", "O", "O"},
-				{"O", "X", "X"},
+			cells: [3][3]Mark{
+				{MarkX, MarkO, MarkX},
+				{MarkX, MarkO, MarkO},
+				{MarkO, MarkX, MarkX},
 			},
 			want: true,
 		},
 		{
 			name: "partial board without winner is incomplete",
-			cells: [3][3]string{
-				{"X", "O", "X"},
-				{"", "O", ""},
-				{"", "X", ""},
+			cells: [3][3]Mark{
+				{MarkX, MarkO, MarkX},
+				{EmptyCell, MarkO, EmptyCell},
+				{EmptyCell, MarkX, EmptyCell},
 			},
 			want: false,
 		},

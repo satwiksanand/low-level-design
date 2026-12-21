@@ -8,7 +8,7 @@ import (
 
 var MoveExhausted = errors.New("Move Invalid, Retry's Exhausted!")
 
-var NUM_RETRY = 3
+const NUM_RETRY = 3
 
 type TicTacToeOperator struct {
 	State   TicTacToe
@@ -20,8 +20,8 @@ func NewTicTacToeOperator() *TicTacToeOperator {
 	return &TicTacToeOperator{*NewTicTacToe(), NewHumanPlayer(), NewHumanPlayer()}
 }
 
-func (t *TicTacToeOperator) PlayTurn(p player.Player[TicTacToe, TicTacToeMove], sign string) error {
-	for attempt := 1; attempt <= NUM_RETRY; attempt++ {
+func (t *TicTacToeOperator) PlayTurn(p player.Player[TicTacToe, TicTacToeMove], sign Mark) error {
+	for attempt := 0; attempt <= NUM_RETRY; attempt++ {
 		move, err := p.PlayMove(t.State)
 		if err == nil {
 			move.Sign = sign
@@ -43,9 +43,9 @@ func (t *TicTacToeOperator) Play() error {
 	turn := 1 // turn being 1 means first person is playing and 0 means otherwise
 	for t.State.IsComplete() == false {
 		if turn == 1 {
-			t.PlayTurn(t.Player1, "X")
+			t.PlayTurn(t.Player1, MarkX)
 		} else {
-			t.PlayTurn(t.Player2, "O")
+			t.PlayTurn(t.Player2, MarkO)
 		}
 		turn = 1 - turn
 	}

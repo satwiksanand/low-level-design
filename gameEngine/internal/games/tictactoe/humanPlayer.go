@@ -1,6 +1,11 @@
 package tictactoe
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
+
+var InvalidInput = errors.New("Invalid Input")
 
 type HumanPlayer struct {
 	name string
@@ -23,10 +28,9 @@ func (h *HumanPlayer) PlayMove(state TicTacToe) (TicTacToeMove, error) {
 
 	_, err := fmt.Scan(&row, &col)
 	if err != nil {
-		fmt.Print("Invalid Input")
-		return TicTacToeMove{0, 0, "-"}, fmt.Errorf("")
+		return TicTacToeMove{0, 0, EmptyCell}, InvalidInput
 	}
-	return TicTacToeMove{row, col, "-"}, nil // temporary data is being sent here, so that operator can fix it.
+	return TicTacToeMove{row, col, EmptyCell}, nil // temporary data is being sent here, so that operator can fix it.
 }
 
 func NewHumanPlayer() *HumanPlayer {
