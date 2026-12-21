@@ -46,4 +46,17 @@ func (t *TicTacToeOperator) Play() {
 		}
 		turn = 1 - turn
 	}
+	gameResult, err := t.State.FindGameResult()
+	if err != nil {
+		fmt.Print(err)
+		return
+	}
+	switch gameResult {
+	case X_WON:
+		fmt.Print("X Won")
+	case O_WON:
+		fmt.Print("O Won")
+	case DRAW:
+		fmt.Print("Game Drawn")
+	}
 }

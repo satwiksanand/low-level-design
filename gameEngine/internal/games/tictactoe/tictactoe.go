@@ -10,13 +10,14 @@ type GameResult int
 
 const (
 	X_WON GameResult = iota
-	Y_WON
+	O_WON
 	DRAW
 )
 
 var InvalidCoordinate = errors.New("Invalid Board Co-ordinate")
 var InvalidMove = errors.New("Unknown Sign (only X and O are allowed)")
 var InvalidCell = errors.New("Cell is already occupied")
+var GameInconclusive = errors.New("Game is not finished yet")
 
 // player definition
 type TicTacToe struct {
@@ -96,4 +97,52 @@ func (t *TicTacToe) IsComplete() bool {
 
 func isWinningLine(a, b, c string) bool {
 	return a != "" && a == b && b == c
+}
+
+func (t *TicTacToe) FindGameResult() (GameResult, error) {
+	for i := 0; i < 3; i++ {
+		if isWinningLine(t.cells[i][0], t.cells[i][1], t.cells[i][2]) ||
+			isWinningLine(t.cells[0][i], t.cells[1][i], t.cells[2][i]) {
+			if isWinningLine(t.cells[i][0], t.cells[i][1], t.cells[i][2]) {
+				if t.cells[i][0] == "X" {
+					return X_WON, nil
+				} else {
+					return O_WON, nil
+				}
+			} else {
+				if t.cells[0][i] == "X" {
+					return X_WON, nil
+				} else {
+					return O_WON, nil
+				}
+			}
+		}
+	}
+
+	if isWinningLine(t.cells[0][0], t.cells[1][1], t.cells[2][2]) ||
+		isWinningLine(t.cells[0][2], t.cells[1][1], t.cells[2][0]) {
+		if isWinningLine(t.cells[0][0], t.cells[1][1], t.cells[2][2]) {
+			if t.cells[0][0] == "X" {
+				return X_WON, nil
+			} else {
+				return O_WON, nil
+			}
+		} else {
+			if t.cells[0][2] == "X" {
+				return X_WON, nil
+			} else {
+				return O_WON, nil
+			}
+		}
+	}
+
+	for i := range t.cells {
+		for j := range t.cells[i] {
+			if t.cells[i][j] == "" {
+				return DRAW, GameInconclusive
+			}
+		}
+	}
+
+	return DRAW, nil
 }
