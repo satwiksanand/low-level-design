@@ -26,7 +26,7 @@ func (h *HumanPlayer) PlayMove(state TicTacToe) (TicTacToeMove, error) {
 		fmt.Println("Invalid Input")
 		return TicTacToeMove{0, 0, "-"}, fmt.Errorf("")
 	}
-	return TicTacToeMove{row, col, "-"}, nil
+	return TicTacToeMove{row, col, "-"}, nil // temporary data is being sent here, so that operator can fix it.
 }
 
 func NewHumanPlayer() *HumanPlayer {

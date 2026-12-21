@@ -25,14 +25,25 @@ func (t *TicTacToeOperator) Play() {
 				fmt.Print(err.Error())
 				return
 			}
-			t.State.MakeMove(move)
+			move.Sign = "X"
+			err = t.State.MakeMove(move)
+			if err != nil {
+				fmt.Print(err)
+				return
+			}
 		} else {
 			move, err := t.Player2.PlayMove(t.State)
 			if err != nil {
 				fmt.Print(err.Error())
 				return
 			}
-			t.State.MakeMove(move)
+			move.Sign = "O"
+			err = t.State.MakeMove(move)
+			if err != nil {
+				fmt.Print(err)
+				return
+			}
 		}
+		turn = 1 - turn
 	}
 }

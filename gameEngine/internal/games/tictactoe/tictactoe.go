@@ -16,6 +16,7 @@ const (
 
 var InvalidCoordinate = errors.New("Invalid Board Co-ordinate")
 var InvalidMove = errors.New("Unknown Sign (only X and O are allowed)")
+var InvalidCell = errors.New("Cell is already occupied")
 
 // player definition
 type TicTacToe struct {
@@ -28,8 +29,11 @@ func (t *TicTacToe) MakeMove(move TicTacToeMove) error {
 	if move.Row < 0 || move.Row > 2 || move.Col < 0 || move.Col > 2 {
 		return InvalidCoordinate
 	}
-	if (move.Sign != "X" && move.Sign != "O") || t.cells[move.Row][move.Col] != "" {
+	if move.Sign != "X" && move.Sign != "O" {
 		return InvalidMove
+	}
+	if t.cells[move.Row][move.Col] != "" {
+		return InvalidCell
 	}
 	t.cells[move.Row][move.Col] = move.Sign
 	return nil
