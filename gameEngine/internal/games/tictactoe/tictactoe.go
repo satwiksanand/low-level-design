@@ -2,7 +2,6 @@ package tictactoe
 
 import (
 	"errors"
-	"fmt"
 	"strings"
 )
 
@@ -25,7 +24,6 @@ type TicTacToe struct {
 }
 
 func (t *TicTacToe) MakeMove(move TicTacToeMove) error {
-	fmt.Println("TODO: write the code to validate and make the move on the board")
 	// validation
 	if move.Row < 0 || move.Row > 2 || move.Col < 0 || move.Col > 2 {
 		return InvalidCoordinate

@@ -20,58 +20,32 @@ func NewTicTacToeOperator() *TicTacToeOperator {
 	return &TicTacToeOperator{*NewTicTacToe(), NewHumanPlayer(), NewHumanPlayer()}
 }
 
+func (t *TicTacToeOperator) PlayTurn(p player.Player[TicTacToe, TicTacToeMove], sign string) error {
+	for attempt := 1; attempt <= NUM_RETRY; attempt++ {
+		move, err := p.PlayMove(t.State)
+		if err == nil {
+			move.Sign = sign
+			err = t.State.MakeMove(move)
+		}
+		if err == nil {
+			return nil // Move succeeded; don't ask for another one.
+		}
+
+		retriesLeft := NUM_RETRY - attempt
+		fmt.Printf("%v. Retries left: %d\n", err, retriesLeft)
+	}
+
+	return MoveExhausted
+}
+
 func (t *TicTacToeOperator) Play() error {
 	fmt.Println("First Person to go choses X")
 	turn := 1 // turn being 1 means first person is playing and 0 means otherwise
 	for t.State.IsComplete() == false {
 		if turn == 1 {
-			for ind := 1; ind <= NUM_RETRY; ind += 1 {
-				message := fmt.Sprintf("Num of retry left: %d", NUM_RETRY-ind)
-				errorResolved := true
-				move, err := t.Player1.PlayMove(t.State)
-				if err != nil {
-					fmt.Println(err)
-					fmt.Println(message)
-					errorResolved = false
-				} else {
-					move.Sign = "X"
-					err = t.State.MakeMove(move)
-					if err != nil {
-						fmt.Println(err)
-						fmt.Println(message)
-						errorResolved = false
-					}
-				}
-				if errorResolved {
-					break
-				} else if ind == NUM_RETRY {
-					return MoveExhausted
-				}
-			}
+			t.PlayTurn(t.Player1, "X")
 		} else {
-			for ind := 1; ind <= NUM_RETRY; ind += 1 {
-				message := fmt.Sprintf("Num of retry left: %d", NUM_RETRY-ind)
-				errorResolved := true
-				move, err := t.Player2.PlayMove(t.State)
-				if err != nil {
-					fmt.Println(err.Error())
-					fmt.Println(message)
-					errorResolved = false
-				} else {
-					move.Sign = "O"
-					err = t.State.MakeMove(move)
-					if err != nil {
-						fmt.Println(err)
-						fmt.Println(message)
-						errorResolved = false
-					}
-				}
-				if errorResolved {
-					break
-				} else if ind == NUM_RETRY {
-					return MoveExhausted
-				}
-			}
+			t.PlayTurn(t.Player2, "O")
 		}
 		turn = 1 - turn
 	}
