@@ -1,9 +1,14 @@
 package tictactoe
 
 import (
+	"errors"
 	"fmt"
 	"lowLevelDesign/gameEngine/internal/player"
 )
+
+var MoveExhausted = errors.New("Move Invalid, Retry's Exhausted!")
+
+var NUM_RETRY = 3
 
 type TicTacToeOperator struct {
 	State   TicTacToe
@@ -15,41 +20,64 @@ func NewTicTacToeOperator() *TicTacToeOperator {
 	return &TicTacToeOperator{*NewTicTacToe(), NewHumanPlayer(), NewHumanPlayer()}
 }
 
-func (t *TicTacToeOperator) Play() {
+func (t *TicTacToeOperator) Play() error {
 	fmt.Println("First Person to go choses X")
 	turn := 1 // turn being 1 means first person is playing and 0 means otherwise
 	for t.State.IsComplete() == false {
 		if turn == 1 {
-			move, err := t.Player1.PlayMove(t.State)
-			if err != nil {
-				fmt.Print(err.Error())
-				return
-			}
-			move.Sign = "X"
-			err = t.State.MakeMove(move)
-			if err != nil {
-				fmt.Print(err)
-				return
+			for ind := 1; ind <= NUM_RETRY; ind += 1 {
+				message := fmt.Sprintf("Num of retry left: %d", NUM_RETRY-ind)
+				errorResolved := true
+				move, err := t.Player1.PlayMove(t.State)
+				if err != nil {
+					fmt.Println(err)
+					fmt.Println(message)
+					errorResolved = false
+				} else {
+					move.Sign = "X"
+					err = t.State.MakeMove(move)
+					if err != nil {
+						fmt.Println(err)
+						fmt.Println(message)
+						errorResolved = false
+					}
+				}
+				if errorResolved {
+					break
+				} else if ind == NUM_RETRY {
+					return MoveExhausted
+				}
 			}
 		} else {
-			move, err := t.Player2.PlayMove(t.State)
-			if err != nil {
-				fmt.Print(err.Error())
-				return
-			}
-			move.Sign = "O"
-			err = t.State.MakeMove(move)
-			if err != nil {
-				fmt.Print(err)
-				return
+			for ind := 1; ind <= NUM_RETRY; ind += 1 {
+				message := fmt.Sprintf("Num of retry left: %d", NUM_RETRY-ind)
+				errorResolved := true
+				move, err := t.Player2.PlayMove(t.State)
+				if err != nil {
+					fmt.Println(err.Error())
+					fmt.Println(message)
+					errorResolved = false
+				} else {
+					move.Sign = "O"
+					err = t.State.MakeMove(move)
+					if err != nil {
+						fmt.Println(err)
+						fmt.Println(message)
+						errorResolved = false
+					}
+				}
+				if errorResolved {
+					break
+				} else if ind == NUM_RETRY {
+					return MoveExhausted
+				}
 			}
 		}
 		turn = 1 - turn
 	}
 	gameResult, err := t.State.FindGameResult()
 	if err != nil {
-		fmt.Print(err)
-		return
+		return err
 	}
 	switch gameResult {
 	case X_WON:
@@ -59,4 +87,5 @@ func (t *TicTacToeOperator) Play() {
 	case DRAW:
 		fmt.Print("Game Drawn")
 	}
+	return nil
 }

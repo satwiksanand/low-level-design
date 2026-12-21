@@ -1,5 +1,5 @@
 package operator
 
 type GameOperator interface {
-	Play()
+	Play() error
 }
