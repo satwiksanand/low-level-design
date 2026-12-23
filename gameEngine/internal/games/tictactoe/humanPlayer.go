@@ -34,5 +34,9 @@ func (h *HumanPlayer) PlayMove(state TicTacToe) (TicTacToeMove, error) {
 }
 
 func NewHumanPlayer() *HumanPlayer {
-	return &HumanPlayer{"satwik"}
+	//the logic to let the user enter their name before playing.
+	var name string
+	fmt.Print("Please enter your name: ")
+	fmt.Scan(&name)
+	return &HumanPlayer{name}
 }
